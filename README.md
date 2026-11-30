@@ -6,13 +6,15 @@ The source specification is [docs/requirements/TaskTo-Do-CRUD-Management.md](doc
 
 ## Setup
 
-After completing T1 of the [implementation plan](docs/implementation-plan.md), set the JWT signing key from the API project:
+After completing T1 of the [implementation plan](docs/implementation-plan.md), set the JWT signing key from the API project. Use a random value of at least 256 bits and keep it only in user-secrets:
 
 ```text
 dotnet user-secrets set "Jwt:SigningKey" "$(openssl rand -base64 32)" --project backend/src/TaskToDo.Api/TaskToDo.Api.csproj
 ```
 
 The signing key is stored in local user-secrets and is never committed to the repository, so credentials are not exposed in source control.
+
+The frontend reads its API URL from `frontend/.env`. Copy `frontend/.env.example` to that untracked file before starting Vite.
 
 ## Run
 
