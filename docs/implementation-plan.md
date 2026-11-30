@@ -87,7 +87,7 @@ D12–D19, D55–D59 excluded as deferred, D60–D65 excluded as deferred.
 
 ### Scope
 
-Create the xUnit test foundation and write the backend tests before task-handler implementation. Cover all five spec scenarios, ownership, validation, persistence, status transitions, idempotent PUT behavior, and status filtering. Use direct handler tests with real SQLite in-memory persistence.
+Create the xUnit test foundation and write the backend tests before task-handler implementation. Cover all five spec scenarios, ownership, validation, persistence, status transitions, idempotent PUT behavior, and status filtering. Use direct handler tests with real SQLite in-memory persistence. Create handler and request signatures as compile-only stubs (no logic) so tests compile and fail. Handler tests assert result types (e.g. NotFound, ValidationFailed); HTTP status codes are mapped and verified in T6.
 
 ### Decision IDs
 
@@ -98,14 +98,15 @@ D05, D14–D16, D21, D25, D29, D48–D53.
 - [ ] Each test follows Arrange/Act/Assert and verifies one behavior.
 - [ ] Each test uses a fresh SQLite in-memory connection and no shared state.
 - [ ] `DbContext` is never mocked; the ownership query executes against SQLite.
-- [ ] Tests cover D48 whitespace validation and 400 behavior.
-- [ ] Tests cover D49 user B update/delete of user A's task returning 404 with unchanged state.
+- [ ] Tests cover D48 whitespace-only title producing a validation failure.
+- [ ] Tests cover D49 user B update/delete of user A's task producing a NotFound result with unchanged state.
 - [ ] Tests cover D50 explicit `open → done → open` PUT and identical retry idempotency.
-- [ ] Tests cover D51 delete of a nonexistent ID returning 404.
+- [ ] Tests cover D51 delete of a nonexistent ID producing a NotFound result.
 - [ ] Tests cover D52 current-user ownership plus `status=open` filtering.
 - [ ] Scenario tests are tagged with their D48–D52 IDs.
 - [ ] A fake `TimeProvider` makes timestamps deterministic.
 - [ ] Tests verify behavior and persisted state, not implementation details.
+- [ ] Tests compile against the stubs and fail for the expected reason before T5 starts.
 
 ### Human steps
 

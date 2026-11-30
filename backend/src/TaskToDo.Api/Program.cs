@@ -1,3 +1,4 @@
+using TaskToDo.Api.Authentication;
 using TaskToDo.Api.Common;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -13,6 +14,7 @@ if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
     app.UseSwaggerUI();
+    app.MapDevelopmentLoginEndpoint();
 }
 
 app.MapGet("/health", () => Results.Ok(new { status = "ok" }))

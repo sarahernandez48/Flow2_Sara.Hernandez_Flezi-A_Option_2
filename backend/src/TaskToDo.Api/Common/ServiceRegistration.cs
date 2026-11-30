@@ -22,6 +22,21 @@ public static class ServiceRegistration
                 "Jwt:SigningKey is missing. Set it with dotnet user-secrets; the API will not start without it.");
         }
 
+        if (Encoding.UTF8.GetByteCount(jwt.SigningKey) < 32)
+        {
+            throw new InvalidOperationException("Jwt:SigningKey must contain at least 256 bits.");
+        }
+
+        if (string.IsNullOrWhiteSpace(jwt.Issuer) || string.IsNullOrWhiteSpace(jwt.Audience))
+        {
+            throw new InvalidOperationException("Jwt:Issuer and Jwt:Audience are required.");
+        }
+
+        if (jwt.ExpiryMinutes <= 0)
+        {
+            throw new InvalidOperationException("Jwt:ExpiryMinutes must be greater than zero.");
+        }
+
         services.AddProblemDetails();
         services.AddExceptionHandler<GlobalExceptionHandler>();
         services.AddEndpointsApiExplorer();
@@ -30,6 +45,7 @@ public static class ServiceRegistration
             options.UseSqlite(configuration.GetConnectionString("DefaultConnection")));
 
         services.Configure<JwtOptions>(configuration.GetSection(JwtOptions.SectionName));
+        services.AddSingleton<JwtTokenService>();
         services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
             .AddJwtBearer(options => options.TokenValidationParameters = new TokenValidationParameters
             {
