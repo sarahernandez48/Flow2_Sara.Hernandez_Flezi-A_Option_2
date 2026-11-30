@@ -71,6 +71,11 @@ Scope: High = original specification requirements and agreed core implementation
 | D67 | Server real-time sync | SignalR excluded from current scope | Multi-device server-push synchronization not required. | Low |
 | D68 | JSON field naming | API JSON uses spec names `createdAt` / `updatedAt`; C# properties remain `CreatedAtUtc` / `UpdatedAtUtc` | Keeps the external contract identical to the spec. | High |
 | D69 | Project structure |Indicative tree approved in Phase 1. Code internals are confirmed per task during Codex plan-only steps. | Check the section D69 — Project structure (High) at the end of the document to check the project tree  | High |
+| D70 | Dev URLs | Frontend `http://localhost:5173` (Vite default); backend fixed at `http://localhost:5080` | Fixed ports keep CORS and `VITE_API_BASE_URL` aligned. | High |
+| D71 | JWT settings | Section `Jwt`: `Issuer=TaskToDo.Api`, `Audience=TaskToDo.Web`, `ExpiryMinutes=60`, `SigningKey` from user-secrets only | Full token validation; no secret in the repo. | High |
+| D72 | Signing key | Set manually via `dotnet user-secrets` (≥256-bit random); API fails fast at startup if missing | Key never committed or AI-generated. | High |
+| D73 | CORS | `Cors:AllowedOrigins = ["http://localhost:5173"]` | Restrict to the known frontend origin. | High |
+| D74 | Frontend config | `VITE_API_BASE_URL` in `.env.example`; real `.env` untracked | Standard Vite env exposure. | High |
 
 ## D69 — Project structure (High)
 

@@ -3,7 +3,7 @@
 ## Project summary
 
 Per-user task/to-do CRUD manager with strict ownership enforcement.
-Read the [spec](docs/requirements/TaskTo-Do-CRUD-Management.md), [decision log](docs/decisions/decision-log.md), [engineering standards](docs/engineering-standards.md), [test plan](docs/test-plan.md), and [ADRs](docs/adr/README.md); do not copy or override them here.
+Read the [spec](docs/requirements/TaskTo-Do-CRUD-Management.md), [decision log](docs/decisions/decision-log.md), [engineering standards](docs/engineering-standards.md), [implementation plan](docs/implementation-plan.md), [test plan](docs/test-plan.md), and [ADRs](docs/adr/README.md); do not copy or override them here.
 
 ## Source-of-truth precedence
 
