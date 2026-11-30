@@ -1,4 +1,10 @@
 ﻿bin/
 obj/
 node_modules/
- .env *.db
+.env
+*.db
+*.db-shm
+*.db-wal
+TestResults/
+dist/
+*.tsbuildinfo
