@@ -70,12 +70,22 @@ Scope: High = original specification requirements and agreed core implementation
 | D66 | Cross-tab synchronization | Later: browser `BroadcastChannel` | Synchronizes same-browser tabs without server push. | Low |
 | D67 | Server real-time sync | SignalR excluded from current scope | Multi-device server-push synchronization not required. | Low |
 | D68 | JSON field naming | API JSON uses spec names `createdAt` / `updatedAt`; C# properties remain `CreatedAtUtc` / `UpdatedAtUtc` | Keeps the external contract identical to the spec. | High |
-| D69 | Project structure | See section D69 below; code internals confirmed per Codex task | Tree is a plan, not a binding contract for internals. | High |
+| D69 | Project structure |Indicative tree approved in Phase 1. Code internals are confirmed per task during Codex plan-only steps. | Check the section D69 — Project structure (High) at the end of the document to check the project tree  | High |
+| D70 | Dev URLs | Frontend `http://localhost:5173` (Vite default); backend fixed at `http://localhost:5080` | Fixed ports keep CORS and `VITE_API_BASE_URL` aligned. | High |
+| D71 | JWT settings | Section `Jwt`: `Issuer=TaskToDo.Api`, `Audience=TaskToDo.Web`, `ExpiryMinutes=60`, `SigningKey` from user-secrets only | Full token validation; no secret in the repo. | High |
+| D72 | Signing key | Set manually via `dotnet user-secrets` (≥256-bit random); API fails fast at startup if missing | Key never committed or AI-generated. | High |
+| D73 | CORS | `Cors:AllowedOrigins = ["http://localhost:5173"]` | Restrict to the known frontend origin. | High |
+| D74 | Frontend config | `VITE_API_BASE_URL` in `.env.example`; real `.env` untracked | Standard Vite env exposure. | High |
 
+## D69 — Project structure (High)
+
+Indicative tree approved in Phase 1. Code internals are confirmed per task during Codex plan-only steps.
+
+```text
 TaskToDoManagement/
 │
 ├── AGENTS.md                              # AI coding instructions, conventions, and project boundaries
-├── README.md                              # Setup, execution, testing.
+├── README.md                              # Setup, execution, testing
 ├── .gitignore                             # Excludes build artifacts, secrets, and local databases
 ├── .editorconfig                          # Shared formatting conventions
 ├── TaskToDoManagement.sln                 # .NET solution
@@ -83,22 +93,22 @@ TaskToDoManagement/
 ├── backend/
 │   ├── src/
 │   │   └── TaskToDo.Api/
-│   │       ├── TaskToDo.Api.csproj         # Backend project dependencies
-│   │       ├── Program.cs                  # Application startup and endpoint registration
-│   │       ├── appsettings.json            # Non-sensitive application settings
+│   │       ├── TaskToDo.Api.csproj          # Backend project dependencies
+│   │       ├── Program.cs                   # Application startup and endpoint registration
+│   │       ├── appsettings.json             # Non-sensitive application settings
 │   │       ├── appsettings.Development.json # Local development configuration
 │   │       │
 │   │       ├── Authentication/
-│   │       │   ├── JwtOptions.cs           # JWT configuration model
-│   │       │   ├── JwtTokenService.cs      # Development JWT generation
-│   │       │   ├── DevelopmentUsers.cs     # Predefined development user definitions
-│   │       │   ├── CurrentUser.cs          # Authenticated user identity from JWT claims
-│   │       │   ├── LoginEndpoint.cs        # Development-only login endpoint
-│   │       │   └── LoginContracts.cs       # Login request and response DTOs
+│   │       │   ├── JwtOptions.cs            # JWT configuration model
+│   │       │   ├── JwtTokenService.cs       # Development JWT generation
+│   │       │   ├── DevelopmentUsers.cs      # Predefined development user definitions
+│   │       │   ├── CurrentUser.cs           # Authenticated user identity from JWT claims
+│   │       │   ├── LoginEndpoint.cs         # Development-only login endpoint
+│   │       │   └── LoginContracts.cs        # Login request and response DTOs
 │   │       │
 │   │       ├── Domain/
-│   │       │   ├── TaskItem.cs             # Task entity and UTC timestamps
-│   │       │   └── TaskStatus.cs           # Open and done status values
+│   │       │   ├── TaskItem.cs              # Task entity and UTC timestamps
+│   │       │   └── TaskStatus.cs            # Open and done status values
 │   │       │
 │   │       ├── Features/
 │   │       │   └── Tasks/
@@ -125,7 +135,7 @@ TaskToDoManagement/
 │   │       │       │   └── DeleteTaskHandler.cs    # Testable ownership and deletion logic
 │   │       │       │
 │   │       │       └── Shared/
-│   │       │           ├── TaskResponse.cs        # JSON DTO with createdAt/updatedAt
+│   │       │           ├── TaskResponse.cs         # JSON DTO with createdAt/updatedAt
 │   │       │           └── TaskEndpoints.cs        # Registers the four core task endpoints
 │   │       │
 │   │       ├── Infrastructure/
@@ -135,12 +145,12 @@ TaskToDoManagement/
 │   │       │       └── Migrations/                 # EF Core database migrations
 │   │       │
 │   │       ├── Common/
-│   │       │   ├── GlobalExceptionHandler.cs      # Centralized 500/ProblemDetails handling
-│   │       │   ├── ValidationExtensions.cs        # FluentValidation endpoint integration
-│   │       │   └── ServiceRegistration.cs         # Authentication, persistence, and DI setup
+│   │       │   ├── GlobalExceptionHandler.cs       # Centralized 500/ProblemDetails handling
+│   │       │   ├── ValidationExtensions.cs         # FluentValidation endpoint integration
+│   │       │   └── ServiceRegistration.cs          # Authentication, persistence, and DI setup
 │   │       │
 │   │       └── Properties/
-│   │           └── launchSettings.json            # Local API launch profiles
+│   │           └── launchSettings.json             # Local API launch profiles
 │   │
 │   └── tests/
 │       └── TaskToDo.Tests/
@@ -162,73 +172,73 @@ TaskToDoManagement/
 │               └── DeleteTaskHandlerTests.cs       # Ownership, missing IDs, and deletion
 │
 ├── frontend/
-│   ├── package.json                                # React, Vite, TypeScript, and TanStack Query
-│   ├── package-lock.json                           # Locked npm dependencies
-│   ├── index.html                                  # Application HTML entry
-│   ├── vite.config.ts                              # Vite development/build configuration
-│   ├── tsconfig.json                               # TypeScript configuration
-│   ├── tsconfig.app.json                           # Frontend TypeScript settings
-│   ├── .env.example                                # Example API base URL configuration
+│   ├── package.json                     # React, Vite, TypeScript, and TanStack Query
+│   ├── package-lock.json                # Locked npm dependencies
+│   ├── index.html                       # Application HTML entry
+│   ├── vite.config.ts                   # Vite development/build configuration
+│   ├── tsconfig.json                    # TypeScript configuration
+│   ├── tsconfig.app.json                # Frontend TypeScript settings
+│   ├── .env.example                     # Example API base URL configuration
 │   │
-│   ├── public/                                     # Static assets
+│   ├── public/                          # Static assets
 │   │
 │   └── src/
-│       ├── main.tsx                                # React application bootstrap
-│       ├── App.tsx                                 # Application composition and routing
+│       ├── main.tsx                     # React application bootstrap
+│       ├── App.tsx                      # Application composition and routing
 │       │
 │       ├── auth/
-│       │   ├── authApi.ts                          # Development login API client
-│       │   ├── AuthProvider.tsx                    # JWT and authenticated user state
-│       │   ├── LoginForm.tsx                       # Development user login UI
-│       │   └── useAuth.ts                          # Authentication access hook
+│       │   ├── authApi.ts               # Development login API client
+│       │   ├── AuthProvider.tsx         # JWT and authenticated user state
+│       │   ├── LoginForm.tsx            # Development user login UI
+│       │   └── useAuth.ts               # Authentication access hook
 │       │
 │       ├── features/
 │       │   └── tasks/
 │       │       ├── api/
-│       │       │   └── tasksApi.ts                  # Core CRUD HTTP requests
+│       │       │   └── tasksApi.ts           # Core CRUD HTTP requests
 │       │       │
 │       │       ├── components/
-│       │       │   ├── TaskList.tsx                 # Renders current user's tasks
-│       │       │   ├── TaskItem.tsx                 # Task display and action controls
-│       │       │   ├── TaskForm.tsx                 # Task creation form
-│       │       │   ├── TaskInlineEdit.tsx           # Inline title/description editing
-│       │       │   ├── TaskFilters.tsx              # All/Open/Done filtering controls
-│       │       │   └── TaskEmptyState.tsx           # Empty-list presentation
+│       │       │   ├── TaskList.tsx          # Renders current user's tasks
+│       │       │   ├── TaskItem.tsx          # Task display and action controls
+│       │       │   ├── TaskForm.tsx          # Task creation form
+│       │       │   ├── TaskInlineEdit.tsx    # Inline title/description editing
+│       │       │   ├── TaskFilters.tsx       # All/Open/Done filtering controls
+│       │       │   └── TaskEmptyState.tsx    # Empty-list presentation
 │       │       │
 │       │       ├── hooks/
-│       │       │   ├── useTasks.ts                  # TanStack Query task retrieval
-│       │       │   └── useTaskMutations.ts          # Mutations, locks, rollback, reconciliation
+│       │       │   ├── useTasks.ts           # TanStack Query task retrieval
+│       │       │   └── useTaskMutations.ts   # Mutations, locks, rollback, reconciliation
 │       │       │
 │       │       ├── types/
-│       │       │   └── task.types.ts                # Task DTOs with createdAt/updatedAt
+│       │       │   └── task.types.ts         # Task DTOs with createdAt/updatedAt
 │       │       │
-│       │       └── TasksPage.tsx                    # Main task-management screen
+│       │       └── TasksPage.tsx             # Main task-management screen
 │       │
 │       ├── shared/
 │       │   ├── api/
-│       │   │   ├── httpClient.ts                    # JWT-aware HTTP client
-│       │   │   └── apiErrors.ts                     # HTTP and ProblemDetails error mapping
+│       │   │   ├── httpClient.ts             # JWT-aware HTTP client
+│       │   │   └── apiErrors.ts              # HTTP and ProblemDetails error mapping
 │       │   │
 │       │   ├── components/
-│       │   │   ├── Layout.tsx                       # Shared page layout
-│       │   │   └── ToastProvider.tsx                # Success, error, and informational toasts
+│       │   │   ├── Layout.tsx                # Shared page layout
+│       │   │   └── ToastProvider.tsx         # Success, error, and informational toasts
 │       │   │
-│       │   └── queryClient.ts                      # TanStack Query client configuration
+│       │   └── queryClient.ts                # TanStack Query client configuration
 │       │
 │       └── styles/
-│           ├── global.css                          # Global UI styles
-│           └── tasks.css                           # Task list, edit, and completed-state styles
+│           ├── global.css                    # Global UI styles
+│           └── tasks.css                     # Task list, edit, and completed-state styles
 │
-├── docs/
-│   ├── decisions/
-│   │   ├── api-contract.md                         # Agreed endpoints, DTOs, and status codes
-│   │   └── decision-log.md                         # Final High/Low priority decision record
-│   │
-│   ├── requirements/
-│   │   └── TaskTo-Do-CRUD-Management.md             # Original source specification
-│   │
-│   ├── adr/
-│   │   └── README.md                               # ADR index and future decision record convention
-│   │
-│   ├── test-plan.md                                # Test approach, five scenarios, and edge cases
-│   └── traceability-matrix.md                      # Requirement-to-handler-to-test mapping
+└── docs/
+    ├── decisions/
+    │   └── decision-log.md                   # Final High/Low priority decision record
+    │
+    ├── requirements/
+    │   └── TaskTo-Do-CRUD-Management.md      # Original source specification
+    │
+    ├── adr/
+    │   └── README.md                         # ADR index and future decision record convention
+    │
+    ├── test-plan.md                          # Test approach, five scenarios, and edge cases
+    └── traceability-matrix.md                # Requirement-to-handler-to-test mapping
+```
