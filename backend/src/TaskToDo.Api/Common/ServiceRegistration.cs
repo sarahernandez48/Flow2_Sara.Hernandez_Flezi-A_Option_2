@@ -3,6 +3,10 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using TaskToDo.Api.Authentication;
+using TaskToDo.Api.Features.Tasks.Create;
+using TaskToDo.Api.Features.Tasks.Delete;
+using TaskToDo.Api.Features.Tasks.GetList;
+using TaskToDo.Api.Features.Tasks.Update;
 using TaskToDo.Api.Infrastructure.Persistence;
 
 namespace TaskToDo.Api.Common;
@@ -43,6 +47,11 @@ public static class ServiceRegistration
         services.AddSwaggerGen();
         services.AddDbContext<AppDbContext>(options =>
             options.UseSqlite(configuration.GetConnectionString("DefaultConnection")));
+        services.AddSingleton<TimeProvider>(TimeProvider.System);
+        services.AddScoped<CreateTaskHandler>();
+        services.AddScoped<GetTasksHandler>();
+        services.AddScoped<UpdateTaskHandler>();
+        services.AddScoped<DeleteTaskHandler>();
 
         services.Configure<JwtOptions>(configuration.GetSection(JwtOptions.SectionName));
         services.AddSingleton<JwtTokenService>();

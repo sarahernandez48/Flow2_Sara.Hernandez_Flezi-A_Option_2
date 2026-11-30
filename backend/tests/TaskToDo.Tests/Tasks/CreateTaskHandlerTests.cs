@@ -31,4 +31,32 @@ public sealed class CreateTaskHandlerTests
         Assert.Equal(now.UtcDateTime, task.CreatedAtUtc);
         Assert.Equal(now.UtcDateTime, task.UpdatedAtUtc);
     }
+
+    [Fact]
+    public async Task Keeps_all_tasks_when_the_same_owner_creates_more_than_one_task()
+    {
+        await using var database = await SqliteTestDatabase.CreateAsync();
+        var handler = new CreateTaskHandler(
+            database.Context,
+            new FixedTimeProvider(new DateTimeOffset(2026, 1, 2, 3, 4, 5, TimeSpan.Zero)));
+
+        var first = await handler.HandleAsync(
+            new CreateTaskRequest("First task", null),
+            TestDataFactory.UserA,
+            CancellationToken.None);
+        var second = await handler.HandleAsync(
+            new CreateTaskRequest("Second task", null),
+            TestDataFactory.UserA,
+            CancellationToken.None);
+
+        Assert.IsType<CreateTaskResult.Created>(first);
+        Assert.IsType<CreateTaskResult.Created>(second);
+        var tasks = await database.Context.Tasks
+            .Where(task => task.OwnerId == TestDataFactory.UserA)
+            .ToListAsync();
+
+        Assert.Equal(2, tasks.Count);
+        Assert.Contains(tasks, task => task.Title == "First task");
+        Assert.Contains(tasks, task => task.Title == "Second task");
+    }
 }
