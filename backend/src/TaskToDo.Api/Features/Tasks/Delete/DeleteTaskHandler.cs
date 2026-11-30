@@ -1,20 +1,26 @@
 using TaskToDo.Api.Features.Tasks.Shared;
 using TaskToDo.Api.Infrastructure.Persistence;
+using Microsoft.EntityFrameworkCore;
 
 namespace TaskToDo.Api.Features.Tasks.Delete;
 
 public sealed class DeleteTaskHandler(AppDbContext db)
 {
-    public Task<DeleteTaskResult> HandleAsync(
+    public async Task<DeleteTaskResult> HandleAsync(
         Guid taskId,
         Guid ownerId,
         CancellationToken cancellationToken)
     {
-        _ = db;
-        _ = taskId;
-        _ = ownerId;
-        _ = cancellationToken;
+        var task = await db.Tasks
+            .SingleOrDefaultAsync(item => item.Id == taskId && item.OwnerId == ownerId, cancellationToken);
+        if (task is null)
+        {
+            return new DeleteTaskResult.NotFound();
+        }
 
-        return Task.FromResult<DeleteTaskResult>(new DeleteTaskResult.NotFound());
+        db.Tasks.Remove(task);
+        await db.SaveChangesAsync(cancellationToken);
+
+        return new DeleteTaskResult.Deleted();
     }
 }
