@@ -1,9 +1,12 @@
+import { LoginForm } from './auth/LoginForm';
+import { useAuth } from './auth/useAuth';
+import { TasksPage } from './features/tasks/TasksPage';
+
 function App() {
+  const { user } = useAuth();
+
   return (
-    <main>
-      <h1>Task To-Do Management</h1>
-      <p>Frontend foundation is ready for task features.</p>
-    </main>
+    user ? <TasksPage /> : <LoginForm />
   );
 }
 

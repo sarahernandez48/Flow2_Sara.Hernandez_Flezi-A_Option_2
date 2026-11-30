@@ -1,0 +1,18 @@
+.page-header { display: flex; justify-content: space-between; align-items: start; gap: 1rem; }
+.page-header p { margin-top: -.5rem; color: #6b7280; }
+.task-form { grid-template-columns: 1fr 1fr auto; margin: 2rem 0 1rem; align-items: end; }
+.task-form label { grid-column: 1 / -1; font-weight: 700; }
+input, select { border: 1px solid #d1d5db; border-radius: 6px; padding: .65rem; }
+button { border: 0; border-radius: 6px; padding: .65rem .9rem; background: #2563eb; color: white; }
+button:disabled { opacity: .55; cursor: not-allowed; }
+.filters { display: flex; gap: .5rem; margin: 1rem 0; }
+.filters button { background: #dbeafe; color: #1e3a8a; }
+.filters .filter-active { background: #1d4ed8; color: white; }
+.task-list { display: grid; gap: .75rem; padding: 0; list-style: none; }
+.task-item { display: flex; justify-content: space-between; align-items: center; gap: 1rem; background: white; padding: 1rem; border-radius: 8px; }
+.task-item p { margin: .35rem 0 0; color: #6b7280; }
+.task-done strong { text-decoration: line-through; color: #6b7280; }
+.task-actions, .inline-edit { display: flex; gap: .5rem; flex-wrap: wrap; justify-content: end; }
+.task-actions button:nth-child(2), .task-actions button:nth-child(3), .inline-edit button:last-child { background: #6b7280; }
+.empty-state { padding: 2rem; text-align: center; color: #6b7280; background: white; border-radius: 8px; }
+@media (max-width: 650px) { .task-form, .task-item { grid-template-columns: 1fr; display: grid; } .task-actions { justify-content: start; } }
