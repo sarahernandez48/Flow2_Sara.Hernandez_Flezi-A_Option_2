@@ -76,6 +76,7 @@ Scope: High = original specification requirements and agreed core implementation
 | D72 | Signing key | Set manually via `dotnet user-secrets` (≥256-bit random); API fails fast at startup if missing | Key never committed or AI-generated. | High |
 | D73 | CORS | `Cors:AllowedOrigins = ["http://localhost:5173"]` | Restrict to the known frontend origin. | High |
 | D74 | Frontend config | `VITE_API_BASE_URL` in `.env.example`; real `.env` untracked | Standard Vite env exposure. | High |
+| D75 | Local database creation | Apply migrations manually with `dotnet ef database update`; documented in README | Explicit, reviewable step; no hidden schema changes at startup. | High |
 
 ## D69 — Project structure (High)
 
