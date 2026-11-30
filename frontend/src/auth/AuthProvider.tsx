@@ -1,4 +1,5 @@
 import { createContext, useCallback, useMemo, useState, type ReactNode } from 'react';
+import { useQueryClient } from '@tanstack/react-query';
 import { login, type LoginResponse } from './authApi';
 
 type AuthContextValue = {
@@ -25,6 +26,7 @@ function readStoredUser(): LoginResponse | null {
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<LoginResponse | null>(readStoredUser);
+  const queryClient = useQueryClient();
 
   const signIn = useCallback(async (userName: string) => {
     const response = await login(userName);
@@ -34,8 +36,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const signOut = useCallback(() => {
     localStorage.removeItem(storageKey);
+    queryClient.removeQueries({ queryKey: ['tasks'] });
     setUser(null);
-  }, []);
+  }, [queryClient]);
 
   const value = useMemo(() => ({ user, signIn, signOut }), [user, signIn, signOut]);
 
