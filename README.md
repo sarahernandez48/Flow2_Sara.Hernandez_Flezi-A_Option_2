@@ -23,6 +23,7 @@ From the repository root:
 - Restore dependencies: `dotnet restore TaskToDoManagement.sln` and `npm ci --prefix frontend`
 - Backend: `dotnet run --project backend/src/TaskToDo.Api/TaskToDo.Api.csproj`
 - Frontend: `npm run dev --prefix frontend`
+- Migrations: `dotnet ef database update --project backend/src/TaskToDo.Api/TaskToDo.Api.csproj`
 
 ## Test
 
