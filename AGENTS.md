@@ -7,7 +7,12 @@ Read the [spec](docs/requirements/TaskTo-Do-CRUD-Management.md), [decision log](
 
 ## Source-of-truth precedence
 
-For product behavior: current user request, spec, decision log, ADRs, then test plan and traceability matrix. If sources conflict or behavior is unspecified, stop and ask; do not invent a decision. This file governs working practices and scope.
+- The spec (`docs/requirements/TaskTo-Do-CRUD-Management.md`) defines WHAT to build.
+- The decision log (`docs/decisions/decision-log.md`) defines HOW. Where the spec allows options (e.g. 403/404), the log's choice is binding; this is a refinement, not a conflict.
+- ADRs explain rationale; the test plan and traceability matrix define verification. They never override the log.
+- The user's instruction in the current task overrides documents only for that task; if it contradicts a document, point it out before proceeding.
+- If the spec and the log genuinely contradict each other, or something is not covered, stop and ask.
+- If sources conflict or behavior is unspecified, stop and ask; do not invent a decision. This file governs working practices and scope.
 
 ## Stack
 

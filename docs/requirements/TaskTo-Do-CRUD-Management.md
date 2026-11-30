@@ -12,11 +12,11 @@ Estimate the effort for this user story using a Fibonacci scale (1, 2, 3, 5, 8, 
 
 | Factor | Your Assessment |
 | :---- | :---- |
-| **Complexity** *(how hard is the logic?)* | *3* |
-| **Effort** *(how much work / how many parts?)* | *8* |
-| **Uncertainty / Risk** *(unknowns, dependencies?)* | *3* |
-| **Your Estimate (points)** | *8* |
-| **Rationale** |8 points is appropriate because this is more than a basic CRUD implementation. The solution includes JWT authentication, strict per-user ownership, database uniqueness by owner/title/date, validation, conflict handling, filtering, traditional pagination, deterministic sorting, idempotent updates, optimistic frontend behavior, concurrency protection, cross-tab synchronization, structured error handling, and automated testing. The core business logic remains relatively straightforward, and choosing traditional pagination instead of cursor-based pagination limits additional complexity. Most original ambiguities have now been resolved, reducing uncertainty sufficiently to keep the overall estimate at 8 rather than 13 points.|
+| **Complexity** *(how hard is the logic?)* | *3 — Simple business rules; the non-trivial parts are query-level ownership enforcement and optimistic UI rollback.* |
+| **Effort** *(how much work / how many parts?)* | *5 — Two applications (API + React client), JWT auth, four endpoints, validation, error handling, optimistic frontend, and test-first coverage of the five spec scenarios and ownership.* |
+| **Uncertainty / Risk** *(unknowns, dependencies?)* | *3 — Design ambiguities resolved during planning; remaining risk is the optimistic update/rollback behavior and first-time JWT setup.* |
+| **Your Estimate (points)** | *5* |
+| **Rationale** | 5 points. The core scope goes beyond basic CRUD: JWT authentication with development users, strict per-user ownership enforced at query level, validation, status filtering, idempotent updates, structured error handling, and an optimistic frontend with rollback, per-task request locking and user feedback, plus test-first coverage of the five spec scenarios and ownership. The business logic itself is simple, and the main ambiguities (auth approach, 403 vs 404, PUT semantics, test strategy) were resolved during design, keeping uncertainty low. Effort is the dominant factor, so the estimate follows it. Deferred extensions (E1 uniqueness with TaskDate, E2 pagination, E3 cross-tab sync) are excluded from this estimate. |
 
 #  **Acceptance Criteria**
 
