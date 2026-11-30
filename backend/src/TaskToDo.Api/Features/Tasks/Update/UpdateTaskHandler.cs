@@ -35,6 +35,6 @@ public sealed class UpdateTaskHandler(AppDbContext db, TimeProvider timeProvider
 
         await db.SaveChangesAsync(cancellationToken);
 
-        return new UpdateTaskResult.Updated(task.Id);
+        return new UpdateTaskResult.Updated(task.Id, task);
     }
 }

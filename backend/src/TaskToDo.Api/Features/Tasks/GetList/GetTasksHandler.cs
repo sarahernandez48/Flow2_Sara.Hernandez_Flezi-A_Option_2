@@ -30,12 +30,12 @@ public sealed class GetTasksHandler(AppDbContext db)
             tasks = tasks.Where(task => task.Status == status);
         }
 
-        var taskIds = await tasks
+        var taskItems = await tasks
             .OrderByDescending(task => task.CreatedAtUtc)
             .ThenByDescending(task => task.Id)
-            .Select(task => task.Id)
             .ToListAsync(cancellationToken);
 
-        return new GetTasksResult.Succeeded(taskIds);
+        return new GetTasksResult.Succeeded(
+            taskItems.Select(task => task.Id).ToArray(), taskItems);
     }
 }
