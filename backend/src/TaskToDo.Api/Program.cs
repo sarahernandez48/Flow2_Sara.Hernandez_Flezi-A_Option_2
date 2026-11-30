@@ -1,5 +1,6 @@
 using TaskToDo.Api.Authentication;
 using TaskToDo.Api.Common;
+using TaskToDo.Api.Features.Tasks.Shared;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddApiServices(builder.Configuration);
@@ -20,6 +21,8 @@ if (app.Environment.IsDevelopment())
 app.MapGet("/health", () => Results.Ok(new { status = "ok" }))
     .WithTags("Health")
     .Produces(StatusCodes.Status200OK);
+
+app.MapTaskEndpoints();
 
 app.Run();
 
