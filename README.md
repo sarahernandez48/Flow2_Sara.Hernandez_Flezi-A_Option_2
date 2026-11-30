@@ -31,12 +31,12 @@ Frontend behavior: manual verification, as specified in [docs/test-plan.md](docs
 ## Story point estimation
 
 | Factor | Your Assessment |
-|---|---|
-| Complexity | |
-| Effort | |
-| Uncertainty / Risk | |
-| Your Estimate (points) | |
-| Rationale | |
+| :---- | :---- |
+| **Complexity** *(how hard is the logic?)* | *3 — Simple business rules; the non-trivial parts are query-level ownership enforcement and optimistic UI rollback.* |
+| **Effort** *(how much work / how many parts?)* | *5 — Two applications (API + React client), JWT auth, four endpoints, validation, error handling, optimistic frontend, and test-first coverage of the five spec scenarios and ownership.* |
+| **Uncertainty / Risk** *(unknowns, dependencies?)* | *3 — Design ambiguities resolved during planning; remaining risk is the optimistic update/rollback behavior and first-time JWT setup.* |
+| **Your Estimate (points)** | *5* |
+| **Rationale** | 5 points. The core scope goes beyond basic CRUD: JWT authentication with development users, strict per-user ownership enforced at query level, validation, status filtering, idempotent updates, structured error handling, and an optimistic frontend with rollback, per-task request locking and user feedback, plus test-first coverage of the five spec scenarios and ownership. The business logic itself is simple, and the main ambiguities (auth approach, 403 vs 404, PUT semantics, test strategy) were resolved during design, keeping uncertainty low. Effort is the dominant factor, so the estimate follows it. Deferred extensions (E1 uniqueness with TaskDate, E2 pagination, E3 cross-tab sync) are excluded from this estimate. |
 
 ## Configuration decisions
 

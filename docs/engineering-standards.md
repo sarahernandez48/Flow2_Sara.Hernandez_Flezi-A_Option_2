@@ -27,6 +27,7 @@ These standards apply to the task CRUD project and complement the specification 
 - Never commit the signing key. Use user-secrets or untracked app settings.
 - Restrict CORS to the frontend development origin; never allow any origin.
 - Error responses never leak stack traces or internal details.
+- JWT and CORS configuration follow D70–D74 in the decision log (section `Jwt`, `Cors:AllowedOrigins`); the signing key comes only from user-secrets.
 
 ## API contract
 
@@ -60,7 +61,3 @@ These standards apply to the task CRUD project and complement the specification 
 - All tests pass.
 - Use conventional commit prefixes: `feat:`, `fix:`, `test:`, `docs:`, `chore:`.
 - No new NuGet or npm packages without approval.
-
-## Open questions
-
-- The exact frontend development origin, JWT issuer, audience, and signing-key configuration names are not specified; configure them only when the project setup or user provides them.
